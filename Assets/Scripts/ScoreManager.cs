@@ -93,6 +93,7 @@ public class ScoreManager : MonoBehaviour
         AtualizarInterface();
         DispararScalePunchCombo();
         AudioManager.Instance?.PlayComboUp(comboAtual, 1f);
+        ArcadeTimerManager.Instance?.AddScoreTimeBonus();
     }
 
     public void ZerarCombo()
@@ -104,6 +105,7 @@ public class ScoreManager : MonoBehaviour
 
     public void ZerarComboPorFalta()
     {
+        ArcadeTimerManager.Instance?.ApplyFoulTimePenalty();
         comboAtual = 0;
         tempoRestanteCombo = 0f;
         AtualizarInterface();
